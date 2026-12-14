@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090812">
+<title>MONEY QUEST</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: #090812;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    padding-bottom: 100px;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    color: #c77dff;
+    text-shadow: 0 0 15px #a855f7;
+}
+.level {
+    color: #00e5ff;
+    font-size: 12px;
+}
+.balance {
+    background: linear-gradient(135deg,#25143d,#101b36);
+    border: 1px solid #9147ff;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 0 20px #751aff33;
+    margin-bottom: 20px;
+}
+.small {
+    color: #aaa0c5;
+    font-size: 12px;
+}
+.money {
+    font-size: 35px;
+    color: #ffd76a;
+    margin: 12px 0;
+    font-weight: bold;
+}
+.progress {
+    height: 9px;
+    background: #302544;
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+.progress div {
+    height: 100%;
+    width: 65%;
+    background: linear-gradient(90deg,#a855f7,#00e5ff);
+}
+h2 {
+    font-size: 19px;
+    margin: 25px 0 15px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.card {
+    background: #171326;
+    border: 1px solid #54317b;
+    border-radius: 16px;
+    padding: 20px 12px;
+    min-height: 115px;
+    cursor: pointer;
+    transition: .2s;
+}
+.card:active {
+    transform: scale(.96);
+    border-color: #00e5ff;
+}
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+.card h3 {
+    font-size: 15px;
+}
+.card p {
+    color: #aaa0c5;
+    font-size: 11px;
+    margin-top: 6px;
+}
+.mission {
+    background: #171326;
+    border: 1px solid #00aabb;
+    padding: 18px;
+    border-radius: 16px;
+    margin-top: 15px;
+}
+.mission h3 {
+    color: #00e5ff;
+    margin-bottom: 8px;
+}
+.nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #110e1e;
+    border-top: 1px solid #553080;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 5px;
+}
+.nav button {
+    background: none;
+    border: none;
+    color: #bda9d8;
+    font-size: 11px;
+}
+.nav span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+.active {
+    color: #00e5ff !important;
+}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">⚡ MONEY QUEST</div>
+    <div class="level">LEVEL 5</div>
+</div>
+
+<div class="balance">
+    <div class="small">ТВОЙ БАЛАНС</div>
+    <div class="money">🪙 1 250</div>
+    <div class="small">Уровень 5 · 650 XP</div>
+    <div class="progress"><div></div></div>
+</div>
+
+<h2>🎮 Игровой мир</h2>
+
+<div class="grid">
+    <div class="card" onclick="openPage('lessons')">
+        <div class="icon">📚</div>
+        <h3>Обучение</h3>
+        <p>Финансовые уроки</p>
+    </div>
+
+    <div class="card" onclick="openPage('bank')">
+        <div class="icon">🏦</div>
+        <h3>Мой банк</h3>
+        <p>Вклады и накопления</p>
+    </div>
+
+    <div class="card" onclick="openPage('business')">
+        <div class="icon">🏢</div>
+        <h3>Бизнес</h3>
+        <p>Создавай империю</p>
+    </div>
+
+    <div class="card" onclick="openPage('missions')">
+        <div class="icon">🎯</div>
+        <h3>Миссии</h3>
+        <p>Ежедневные задания</p>
+    </div>
+
+    <div class="card" onclick="openPage('profile')">
+        <div class="icon">👤</div>
+        <h3>Профиль</h3>
+        <p>Твой прогресс</p>
+    </div>
+
+    <div class="card" onclick="openPage('achievements')">
+        <div class="icon">🏆</div>
+        <h3>Достижения</h3>
+        <p>Твои награды</p>
+    </div>
+</div>
+
+<div class="mission">
+    <h3>⚡ ЕЖЕДНЕВНАЯ МИССИЯ</h3>
+    <p>Заходи в игру, выполняй задания и развивай свою финансовую империю!</p>
+</div>
+
+<div class="nav">
+    <button class="active" onclick="openPage('home')">
+        <span>🏠</span>Главная
+    </button>
+    <button onclick="openPage('lessons')">
+        <span>📚</span>Уроки
+    </button>
+    <button onclick="openPage('bank')">
+        <span>🏦</span>Банк
+    </button>
+    <button onclick="openPage('profile')">
+        <span>👤</span>Профиль
+    </button>
+</div>
+
+<script>
+
+const pageView = document.createElement("main");
+pageView.id = "page-view";
+document.querySelector(".header").after(pageView);
+
+const pages = {
+    lessons: {
+        icon: "📚",
+        title: "Обучение",
+        description: "Изучай финансовую грамотность.",
+        items: ["20 финансовых уроков", "Практические задания", "Получение XP за обучение"]
+    },
+    bank: {
+        icon: "🏦",
+        title: "Собственный банк",
+        description: "Управляй своими виртуальными накоплениями.",
+        items: ["Мои вклады", "Процентные начисления", "История операций"]
+    },
+    business: {
+        icon: "🏢",
+        title: "Мой бизнес",
+        description: "Создавай собственную виртуальную империю.",
+        items: ["Мои предприятия", "Улучшения бизнеса", "Сбор дохода"]
+    },
+    missions: {
+        icon: "🎯",
+        title: "Ежедневные миссии",
+        description: "Выполняй задания и получай награды.",
+        items: ["Список миссий", "Прогресс выполнения", "Бонусы"]
+    },
+    profile: {
+        icon: "👤",
+        title: "Мой профиль",
+        description: "Следи за своим игровым прогрессом.",
+        items: ["Уровень игрока", "Баланс монет", "Накопленный XP"]
+    },
+    achievements: {
+        icon: "🏆",
+        title: "Достижения",
+        description: "Собирай награды за игровые успехи.",
+        items: ["Мои достижения", "Новые цели", "Награды"]
+    }
+};
+
+function openPage(page) {
+    const homeElements = [
+        ".balance", "body > h2", ".grid", ".mission"
+    ];
+
+    if (page === "home") {
+        pageView.style.display = "none";
+        homeElements.forEach(selector => {
+            document.querySelectorAll(selector).forEach(el => {
+                el.style.display = "";
+            });
+        });
+    } else {
+        const data = pages[page];
+        if (!data) return;
+
+        homeElements.forEach(selector => {
+            document.querySelectorAll(selector).forEach(el => {
+                el.style.display = "none";
+            });
+        });
+
+        pageView.style.display = "block";
+        pageView.innerHTML = `
+            <button onclick="openPage('home')" style="
+                background:#25143d;
+                color:#00e5ff;
+                border:1px solid #9147ff;
+                padding:12px 18px;
+                border-radius:12px;
+                margin:15px 0 25px;
+                font-size:14px;">
+                ← На главную
+            </button>
+
+            <div style="
+                background:#171326;
+                border:1px solid #9147ff;
+                border-radius:18px;
+                padding:22px;
+                box-shadow:0 0 20px #751aff33;">
+                <div style="font-size:42px">${data.icon}</div>
+                <h2 style="color:#c77dff;margin:15px 0">
+                    ${data.title}
+                </h2>
+                <p style="color:#aaa0c5;margin-bottom:20px">
+                    ${data.description}
+                </p>
+                ${data.items.map(item => `
+                    <div style="
+                        background:#251b3a;
+                        border:1px solid #54317b;
+                        border-radius:12px;
+                        padding:16px;
+                        margin:10px 0;
+                        color:white;">
+                        ✦ ${item}
+                    </div>
+                `).join("")}
+                <p style="
+                    color:#00e5ff;
+                    font-size:12px;
+                    margin-top:20px;">
+                    ⚡ Подключение игровых данных — следующий этап
+                </p>
+            </div>
+        `;
+    }
+
+    document.querySelectorAll(".nav button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    if (page === "home") {
+        document.querySelector(".nav button").classList.add("active");
+    }
+}
+
+if (window.Telegram && window.Telegram.WebApp) {
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+}
+</script>
+
+
+</body>
+</html>
